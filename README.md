@@ -1,11 +1,67 @@
-# Gene Expression Analysis Using R
+# PC3 Gene Expression Analysis
 
-## Objective
-This project involves analyzing gene expression data to understand the effects of a BET inhibitor treatment on a pancreatic cell line. The analysis includes data preprocessing, quality control, differential expression analysis, and functional enrichment analysis using R and Bioconductor packages. The goal is to identify significantly overexpressed and underexpressed genes and understand the biological processes affected by the treatment.
+Compare three VOR-labeled and three DMSO-labeled Affymetrix Human Gene 1.0 ST arrays. The analysis uses a single VOR minus DMSO contrast for transcript clusters, genes and Gene Ontology biological processes.
 
-## Project Structure
-- **data/**: Directory containing CEL files for each sample.
-- `GeneExpressionAnalysis.Rmd`: Main script for the gene expression analysis.
+- **Sample identity.** Verify the six files against a manifest, embedded scanner identifiers, platform and checksums.
+- **Expression.** Normalize whole-transcript arrays with oligo, then estimate log2 differences with limma.
+- **Interpretation.** Separate effect direction from statistical significance. Report adjusted results, diagnostic plots and environment details.
+
+| Document | Contents |
+|---|---|
+| [Methodology](docs/methodology.md) | Sample provenance, assumptions, annotation and statistical tests |
+| [Results](docs/results.md) | Verified counts, quality checks and interpretation |
+| [Usage](docs/usage.md) | Container setup, analysis commands and outputs |
+| [Testing](docs/testing.md) | Regression tests, lint and coverage |
+
+
+---
 
 
 
+## Table of Contents
+
+- [Installation](#installation)
+- [Usage](#usage)
+- [Important Notes](#important-notes)
+
+
+---
+
+
+
+## Installation
+
+Install Git and Docker. From the parent directory for the checkout, run these commands in Bash.
+
+```bash
+git clone https://github.com/dimitris-anastasiou/gene-expression-analysis.git
+cd gene-expression-analysis
+docker build -t pc3-analysis .
+```
+
+The image uses Debian 13 and the platform annotation packages specified in [setup](scripts/setup.sh). See [Usage](docs/usage.md) for the equivalent R environment.
+
+
+---
+
+
+
+## Usage
+
+From the repository root after building the image, create a local results directory and render the report.
+
+```bash
+mkdir -p results
+docker run --rm -v "$PWD/results:/project/results" pc3-analysis
+```
+
+Open `results/GeneExpressionAnalysis.html`. The [summary](reports/summary.csv) records the reference counts for comparison.
+
+
+---
+
+
+
+> ## IMPORTANT NOTES
+>
+> The filenames identify PC3, and the embedded scanner names distinguish DMSO from SAHA. The original pancreatic cell and BET inhibitor description lacked supporting evidence. The expression differences are exploratory.
