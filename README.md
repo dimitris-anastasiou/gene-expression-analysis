@@ -34,7 +34,7 @@ Compare three VOR-labeled and three DMSO-labeled Affymetrix Human Gene 1.0 ST ar
 Install Git and Docker. From the parent directory for the checkout, run these commands in Bash.
 
 ```bash
-git clone --branch dev https://github.com/dimitris-anastasiou/gene-expression-analysis.git
+git clone https://github.com/dimitris-anastasiou/gene-expression-analysis.git
 cd gene-expression-analysis
 docker build -t pc3-analysis .
 ```
