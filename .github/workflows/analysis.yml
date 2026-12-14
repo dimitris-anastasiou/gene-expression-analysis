@@ -16,6 +16,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: sh scripts/setup.sh
       - run: Rscript --vanilla scripts/run.R full
+      - run: Rscript --vanilla scripts/render.R
+      - run: Rscript --vanilla scripts/test.R
+      - run: Rscript --vanilla scripts/quality.R
       - uses: actions/upload-artifact@v4
         with:
           name: expression-report
