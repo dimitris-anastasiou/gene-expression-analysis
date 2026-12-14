@@ -13,13 +13,13 @@ jobs:
     container: debian:13
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: sh scripts/setup.sh
       - run: Rscript --vanilla scripts/run.R full
       - run: Rscript --vanilla scripts/render.R
       - run: Rscript --vanilla scripts/test.R
       - run: Rscript --vanilla scripts/quality.R
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: expression-report
           path: results/
