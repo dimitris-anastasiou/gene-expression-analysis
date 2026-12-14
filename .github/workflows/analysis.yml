@@ -1,0 +1,23 @@
+name: Array analysis
+on:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    container: debian:13
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh scripts/setup.sh
+      - run: Rscript --vanilla scripts/run.R full
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expression-report
+          path: results/
+          if-no-files-found: error

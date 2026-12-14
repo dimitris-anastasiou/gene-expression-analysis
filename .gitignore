@@ -1,0 +1,9 @@
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+renv/library/
+renv/staging/
+results/
+*.Rcheck/
+*.tar.gz
