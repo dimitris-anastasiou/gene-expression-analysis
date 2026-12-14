@@ -46,6 +46,10 @@ describe expression direction or relative gene set enrichment.
 knitr::kable(report_table("summary"))
 ```
 
+```{r volcano}
+knitr::include_graphics("results/volcano.png")
+```
+
 ## Directional results
 
 Each table contains at most ten qualifying rows. An empty selection means

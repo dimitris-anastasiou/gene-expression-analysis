@@ -56,6 +56,7 @@ analyze <- function(samples, directory) {
     symbols <- AnnotationDbi::mapIds(human, keys = valid, keytype = "ENTREZID",
                                      column = "SYMBOL", multiVals = "asNA")
     genes$symbol <- unname(symbols[genes$id])
+    plot_effects(genes, file.path(directory, "volcano.png"))
 
     # Include inherited process annotations and count a gene once per term.
     go <- AnnotationDbi::select(human, keys = valid, keytype = "ENTREZID", columns = c("GOALL", "ONTOLOGYALL"))
@@ -71,4 +72,19 @@ analyze <- function(samples, directory) {
     write.csv(counts, file.path(directory, "summary.csv"), row.names = FALSE)
     writeLines(capture.output(sessionInfo()), file.path(directory, "session.txt"))
     print(counts)
+}
+
+# Show effect size and adjusted evidence separately without hiding nonsignificant rows.
+plot_effects <- function(table, path) {
+    stopifnot(all(is.finite(table$logFC)), all(is.finite(table$adj.P.Val)))
+    colors <- rep("#9AA4AD80", nrow(table))
+    significant <- table$adj.P.Val <= 0.05
+    colors[significant & table$logFC > 0] <- "#B3432880"
+    colors[significant & table$logFC < 0] <- "#12637780"
+    png(path, width = 1050, height = 750, res = 120, type = "cairo")
+    on.exit(dev.off())
+    plot(table$logFC, -log10(pmax(table$adj.P.Val, .Machine$double.xmin)), pch = 16,
+         cex = 0.55, col = colors, xlab = "Log2 fold change (VOR minus DMSO)",
+         ylab = "-log10 BH-adjusted p-value", main = "Gene-level expression differences")
+    abline(v = 0, h = -log10(0.05), lty = 2, col = "#39434A")
 }
